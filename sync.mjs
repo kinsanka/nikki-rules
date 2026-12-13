@@ -91,7 +91,7 @@ for (const rule of steam) {
   }
 }
 const dnsExtras = [
-  'bscstorage.net', 'eccdnx.com', 'gdtstream.com',
+  'bscstorage.net', 'eccdnx.com',
   'st-dl-eccdnx.tliveapp.com', 'f86a8fa9-rh.wanwang.space',
 ].map(domain => validate(`DOMAIN-SUFFIX,${domain}`));
 const full = new Set([...game, ...steam, ...dnsExtras]);

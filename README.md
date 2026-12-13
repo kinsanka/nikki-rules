@@ -34,6 +34,8 @@ GitHub Actions 每天北京时间 05:37 计划运行，支持手动触发。首�
 
 本地运行：Node.js 20+ 和 curl，执行 `node sync.mjs`。`steam-extra.txt` 是固定补充规则，每行一条。自动合并只覆盖上游已有且符合下载域名筛选条件的条目，不会自动探测新 CDN，也不访问设备日志。
 
-同步 [UsbEAm 游戏下载助手公开配置](https://www.dogfight360.com/Usbeam/dl2v6_v2.ini) 中 `HostSet.steam_hosts` 的 `domains` 和 `TargetGroup.steam_*` 的 `targets`，去掉端口后作为域名后缀合入两份规则。只取 Steam 入口和调度目标，不执行远程配置，不导入其他平台、IP 或转发指令。共享调度平台仅匹配列出的主机及其子域。若源不可用、条目异常或格式不兼容，同步失败并保留上次发布的规则。
+同步 [UsbEAm 游戏下载助手公开配置](https://www.dogfight360.com/Usbeam/dl2v6_v2.ini) 中 `HostSet.steam_hosts` 的 `domains` 和 `TargetGroup.steam_*` 的 `targets`，去掉端口后作为域名后缀合入两份规则。只取 Steam 入口和调度目标，不执行远程配置，不导入其他平台、IP 或转发指令。若源不可用、条目异常或格式不兼容，同步失败并保留上次发布的规则。
+
+`steam-extra.txt` 也用作固定父域列表。新增节点若已被父域覆盖（例如 `bjxlv4.y.ngaagslb.net` 命中 `ngaagslb.net`），同步时只保留父域。父域下的其他业务也会直连。未覆盖的节点自动按完整主机名生成 `DOMAIN-SUFFIX`，不自动截取最后两段，避免把 `dnsv1.com`、`alikunlun.com` 等整个平台加入直连。需要扩大范围时只需在固定列表中添加对应父域。
 
 来源：[blackmatrix7 Game.yaml](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Clash/Game/Game.yaml)（已归档，见 LICENSE-blackmatrix7），[v2fly Steam](https://github.com/v2fly/domain-list-community/blob/master/data/steam)（选取下载及更新域名，见 LICENSE-v2fly）。游戏全集在原版基础上增加了 Steam 补充规则，修改日期 2026-12-13。上游规则保留原许可。

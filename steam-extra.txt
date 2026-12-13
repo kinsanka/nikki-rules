@@ -19,3 +19,8 @@ DOMAIN-SUFFIX,steampipe.akamaized.net
 DOMAIN-SUFFIX,steampipe-kr.akamaized.net
 DOMAIN-SUFFIX,steampipe-partner.akamaized.net
 DOMAIN-SUFFIX,steamcontent.tnkjmec.com
+DOMAIN-SUFFIX,ngaagslb.net
+DOMAIN-SUFFIX,bscgslb.com
+DOMAIN-SUFFIX,v.trpcdn.net
+DOMAIN-SUFFIX,ctot.baishangeek.cn
+DOMAIN-SUFFIX,gdtstream.com
