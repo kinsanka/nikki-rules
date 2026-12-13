@@ -1,6 +1,10 @@
 payload:
   - 'DOMAIN-SUFFIX,steamcontent.com'
   - 'DOMAIN-SUFFIX,steam.clngaa.com'
+  - 'DOMAIN-SUFFIX,steam.cyngaa.com'
+  - 'DOMAIN-SUFFIX,steam.nsclouds.cn'
+  - 'DOMAIN-SUFFIX,content.steamchina.com'
+  - 'DOMAIN-SUFFIX,cs.steampowered.com.8686c.com'
   - 'DOMAIN-SUFFIX,steam.ksyna.com'
   - 'DOMAIN-SUFFIX,st.dl.eccdnx.com'
   - 'DOMAIN-SUFFIX,st.dl.bscstorage.net'

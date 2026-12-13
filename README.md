@@ -2,7 +2,9 @@
 
 `Game-Steam-Full.yaml` 保留 blackmatrix7 游戏全集并合入下载补丁。`Steam-Download.yaml` 只用于 Steam 下载，避免把商店、社区、其他游戏一起直连。两者都使用 `behavior: classical` 和 `format: yaml`，不是完整的代理配置。
 
-按需合并到现有配置，保留其他过滤项和兜底规则。若已有 game7，替换对应提供者即可，不要重复定义。仅需修复 Steam 时只添加 SteamDownload，保留原 game7。以下过滤列表适用于 blacklist 模式。
+按需合并到现有配置，保留其他过滤项和兜底规则。若已有 game7，替换对应提供者即可，不要重复定义。以下过滤列表适用于 blacklist 模式。
+
+`game7` 含共享 CDN 的域名后缀，会让同后缀的其他业务也使用真实 DNS 解析，不建议整包用于 DIRECT。`SteamDownload` 只扩展下载专用子域。共享的 `wanwang.space` 和 `tliveapp.com` 仅匹配已知子树，不匹配整个平台。
 
 ```yaml
 rule-providers:

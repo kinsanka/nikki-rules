@@ -43,7 +43,12 @@ for (const line of community.split('\n')) {
 assert(selected.size >= 12 && selected.has('DOMAIN-SUFFIX,steamcontent.com'), 'Unexpected Steam source');
 for (const rule of selected) steam.add(rule);
 for (const rule of steam) assert(/^DOMAIN(?:-SUFFIX)?,/.test(rule), rule);
-const full = new Set([...game, ...steam]);
+const dnsExtras = [
+  'bscstorage.net', 'eccdnx.com', 'sycontroller.com', 'pphimalayanrt.com',
+  'hzywinf.com', 'val.manlaxy.com', 'val.smogfly.com', 'gdtstream.com',
+  'st-dl-eccdnx.tliveapp.com', 'f86a8fa9-rh.wanwang.space',
+].map(domain => validate(`DOMAIN-SUFFIX,${domain}`));
+const full = new Set([...game, ...steam, ...dnsExtras]);
 const outputs = new Map();
 for (const [file, rules] of [['Game-Steam-Full.yaml', full], ['Steam-Download.yaml', steam]]) {
   if (existsSync(file)) {
