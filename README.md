@@ -4,7 +4,7 @@
 
 按需合并到现有配置，保留其他过滤项和兜底规则。若已有 game7，替换对应提供者即可，不要重复定义。以下过滤列表适用于 blacklist 模式。
 
-`game7` 含共享 CDN 的域名后缀，会让同后缀的其他业务也使用真实 DNS 解析，不建议整包用于 DIRECT。`SteamDownload` 只扩展下载专用子域。共享的 `wanwang.space` 和 `tliveapp.com` 仅匹配已知子树，不匹配整个平台。
+`game7` 含共享 CDN 的域名后缀，会让同后缀的其他业务也使用真实 DNS 解析，不建议整包用于 DIRECT。`SteamDownload` 全部使用 `DOMAIN-SUFFIX`，匹配后缀本身及其子域。同步时将选中的上游精确域名转为后缀，合并已覆盖的子域。`sycontroller.com` 等整个后缀都会直连，可能包含非 Steam 流量。共享平台按子树匹配，例如 `dl.bscstorage.net`、`steampipe.akamaized.net`，不直连整个平台。
 
 ```yaml
 rule-providers:

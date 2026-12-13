@@ -38,22 +38,39 @@ for (const line of community.split('\n')) {
   const [entry] = line.split('#')[0].trim().split(/\s+/);
   const domain = entry.replace(/^full:/, '');
   if (!/^(?:steamcontent\.com$|.+\.steamcontent\.com$|steampipe[\w-]*\.|steam\.\w+\.qtlglb\.com$|steam\.cdn\.|edge\.steam-dns\.|(?:dl\d*\.steam|st\.dl|gstore\.val|xz|client-update|static-gslb-\w+)\.|lv\.queniujq\.cn$)/i.test(domain)) continue;
-  selected.add(validate(`${entry.startsWith('full:') ? 'DOMAIN' : 'DOMAIN-SUFFIX'},${domain}`));
+  selected.add(validate(`DOMAIN-SUFFIX,${domain}`));
 }
 assert(selected.size >= 12 && selected.has('DOMAIN-SUFFIX,steamcontent.com'), 'Unexpected Steam source');
 for (const rule of selected) steam.add(rule);
-for (const rule of steam) assert(/^DOMAIN(?:-SUFFIX)?,/.test(rule), rule);
+for (const rule of steam) {
+  assert(rule.startsWith('DOMAIN-SUFFIX,'), rule);
+  const labels = rule.split(',')[1].split('.');
+  while (labels.length > 2) {
+    labels.shift();
+    if (steam.has(`DOMAIN-SUFFIX,${labels.join('.')}`)) {
+      steam.delete(rule);
+      break;
+    }
+  }
+}
 const dnsExtras = [
-  'bscstorage.net', 'eccdnx.com', 'sycontroller.com', 'pphimalayanrt.com',
-  'hzywinf.com', 'val.manlaxy.com', 'val.smogfly.com', 'gdtstream.com',
+  'bscstorage.net', 'eccdnx.com', 'gdtstream.com',
   'st-dl-eccdnx.tliveapp.com', 'f86a8fa9-rh.wanwang.space',
 ].map(domain => validate(`DOMAIN-SUFFIX,${domain}`));
 const full = new Set([...game, ...steam, ...dnsExtras]);
 const outputs = new Map();
 for (const [file, rules] of [['Game-Steam-Full.yaml', full], ['Steam-Download.yaml', steam]]) {
   if (existsSync(file)) {
-    const previous = readFileSync(file, 'utf8').match(/^  - /gm)?.length ?? 0;
-    assert(rules.size >= previous * 0.9, `Unexpected rule count drop in ${file}`);
+    const previous = readFileSync(file, 'utf8').split(/\r?\n/).filter(line => line.startsWith('  - '));
+    if (rules.size < previous.length * 0.9) {
+      assert(rules === steam && previous.every(line => {
+        const domain = line.match(/^  - 'DOMAIN(?:-SUFFIX)?,([^']+)'$/)?.[1];
+        return domain && [...steam].some(rule => {
+          const suffix = rule.split(',')[1];
+          return domain === suffix || domain.endsWith(`.${suffix}`);
+        });
+      }), `Unexpected rule count drop in ${file}`);
+    }
   }
   outputs.set(file, 'payload:\n' + [...rules].map(rule => `  - '${rule}'\n`).join(''));
   console.log(`${file}: ${rules.size}`);
